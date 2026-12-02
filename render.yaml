@@ -3,10 +3,10 @@ services:
     name: learning-log
     runtime: python
     buildCommand: ./build.sh
-    startCommand: gunicorn learning_log.wsgi:application
+    startCommand: ./start.sh
     envVars:
       - key: PYTHON_VERSION
-        value: 3.12.7
+        value: 3.12.11
       - key: SECRET_KEY
         generateValue: true
       - key: DEBUG
@@ -17,6 +17,8 @@ services:
           property: connectionString
       - key: ALLOWED_HOSTS
         value: .onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
 databases:
   - name: learning-log-db
     plan: free
